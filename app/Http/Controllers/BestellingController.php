@@ -37,12 +37,18 @@ class BestellingController extends Controller
                 ->with('succes', 'Je winkelwagen is leeg. Kies eerst een pakket.');
         }
 
+        $besteldagen = self::besteldagen($regels);
+
         return view('bestellen.create', [
             'regels' => $regels,
-            'besteldagen' => self::besteldagen($regels),
+            'besteldagen' => $besteldagen,
             'totaal' => Winkelwagen::totaal($regels),
             'dieetwensen' => self::DIEETWENSEN,
             'tijdsloten' => config('hapenhop.tijdsloten'),
+            // Per donderdag de tijdvakken die al vol zitten (die worden grijs in het formulier)
+            'volleSloten' => self::volleSloten($besteldagen),
+            // Bezorgen kan alleen als er alleen pakketten in de winkelwagen zitten
+            'bezorgenMogelijk' => self::alleenPakketten($regels),
         ]);
     }
 
@@ -71,6 +77,22 @@ class BestellingController extends Controller
             'dieetwensen.*' => ['string', Rule::in(array_keys(self::DIEETWENSEN))],
             'opmerking' => ['nullable', 'string', 'max:1000'],
         ]);
+
+        // Losse broodjes bezorgen we niet. Ook controleren in de code, want het formulier kun je omzeilen.
+        if ($data['levering'] === 'bezorgen' && ! self::alleenPakketten($regels)) {
+            return back()->withErrors([
+                'levering' => 'Losse broodjes kunnen we niet bezorgen. Kies voor ophalen, of neem contact met ons op als je ze toch bezorgd wilt hebben.',
+            ])->withInput();
+        }
+
+        // Zit het gekozen tijdvak al vol? Dan moet de klant een ander tijdvak kiezen.
+        $vol = self::volleSloten([$data['gewenste_datum']])[$data['gewenste_datum']] ?? [];
+
+        if (in_array($data['tijdslot'], $vol, true)) {
+            return back()->withErrors([
+                'tijdslot' => 'Dit tijdvak zit helaas vol. Kies een ander tijdvak of een andere donderdag.',
+            ])->withInput();
+        }
 
         // Bij bezorgen rekenen we de kosten uit op basis van de afstand (nooit een bedrag uit het formulier gebruiken)
         $data['bezorgkosten'] = 0;
@@ -152,6 +174,40 @@ class BestellingController extends Controller
         return $dagen;
     }
 
+    /** True als er alleen pakketten in de winkelwagen zitten (en dus geen losse broodjes). */
+    public static function alleenPakketten($regels): bool
+    {
+        return $regels->every(fn ($regel) => $regel->soort === 'pakket');
+    }
+
+    /**
+     * Zoekt per donderdag de tijdvakken die vol zitten (max_per_tijdslot in config/hapenhop.php).
+     * Geeft bijvoorbeeld ['2026-12-10' => ['12.00 - 12.15 uur']] terug.
+     * Afgeronde (soft deleted) bestellingen tellen ook mee, definitief verwijderde niet.
+     */
+    public static function volleSloten(array $dagen): array
+    {
+        $max = (int) config('hapenhop.max_per_tijdslot');
+
+        $bestellingen = Bestelling::withTrashed()
+            ->whereDate('gewenste_datum', '>=', min($dagen))
+            ->whereNotNull('tijdslot')
+            ->get(['gewenste_datum', 'tijdslot']);
+
+        $vol = [];
+
+        // Eerst per dag groeperen, daarna per tijdvak tellen
+        foreach ($bestellingen->groupBy(fn ($bestelling) => $bestelling->gewenste_datum->format('Y-m-d')) as $dag => $opDezeDag) {
+            foreach ($opDezeDag->countBy('tijdslot') as $slot => $aantal) {
+                if ($aantal >= $max) {
+                    $vol[$dag][] = $slot;
+                }
+            }
+        }
+
+        return $vol;
+    }
+
     /**
      * Controleert de voorraad en boekt die af, voor pakketten en producten.
      * Ze worden vergrendeld, zodat twee klanten tegelijk niet allebei het laatste exemplaar kunnen kopen.
@@ -216,13 +272,14 @@ class BestellingController extends Controller
         ]);
 
         foreach ($regels as $regel) {
-            // Een regel hoort bij een pakket OF een product; de naam en prijs bewaren we van dit moment
+            // Een regel hoort bij een pakket OF een product; de naam, prijs en inkoopprijs bewaren we van dit moment
             $bestelling->regels()->create([
                 'pakket_id' => $regel->soort === 'pakket' ? $regel->item->id : null,
                 'product_id' => $regel->soort === 'product' ? $regel->item->id : null,
                 'pakket_naam' => $regel->item->naam,
                 'aantal' => $regel->aantal,
                 'prijs' => $regel->item->prijs,
+                'inkoopprijs' => $regel->item->inkoopprijs,
             ]);
         }
 
