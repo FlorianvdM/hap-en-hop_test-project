@@ -5,7 +5,7 @@
 
 @section('kop')
     <x-pagina-kop titel="Privacyverklaring">
-        Hier lees je hoe Hap &amp; Hop omgaat met jouw gegevens. Laatst bijgewerkt: 19 november 2026.
+        Hier lees je hoe Hap &amp; Hop omgaat met jouw gegevens. Laatst bijgewerkt: 7 december 2026.
     </x-pagina-kop>
 @endsection
 
@@ -21,12 +21,12 @@
         <h2>Welke gegevens wij verwerken en waarom</h2>
         <ul>
             <li>
-                <strong>Bestellingen:</strong> naam, e-mailadres, telefoonnummer (optioneel), gewenste datum, of je ophaalt of laat bezorgen (bij bezorgen ook je adres) en je
+                <strong>Bestellingen:</strong> naam, e-mailadres, telefoonnummer, gewenste datum, of je ophaalt of laat bezorgen (bij bezorgen ook je adres) en je
                 opmerking. Dat gebruiken we om je bestelling voor te bereiden en contact met je op te nemen.
             </li>
             {{-- Catering wordt altijd bezorgd, dus daar slaan we ook het adres op --}}
             <li>
-                <strong>Contactformulier:</strong> naam, e-mailadres en je bericht (bij een cateringaanvraag ook je bezorgadres). Dat gebruiken we om je vraag te
+                <strong>Contactformulier:</strong> naam, e-mailadres, telefoonnummer en je bericht (bij een cateringaanvraag ook je bezorgadres). Dat gebruiken we om je vraag te
                 beantwoorden.
             </li>
             <li>

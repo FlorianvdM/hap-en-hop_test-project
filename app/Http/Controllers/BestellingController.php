@@ -7,6 +7,7 @@ use App\Mail\NieuweBestelling;
 use App\Models\Bestelling;
 use App\Models\Pakket;
 use App\Models\Product;
+use App\Rules\Telefoonnummer;
 use App\Support\Bezorging;
 use App\Support\Winkelwagen;
 use DomainException;
@@ -65,7 +66,8 @@ class BestellingController extends Controller
         $data = $request->validate([
             'naam' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:150'],
-            'telefoon' => ['nullable', 'string', 'max:30'],
+            // Verplicht: dan kan Hap & Hop bellen als er iets is (bijvoorbeeld de bezorger voor een dichte deur)
+            'telefoon' => ['required', 'string', 'max:30', new Telefoonnummer],
             // Alleen een donderdag uit de lijst
             'gewenste_datum' => ['required', Rule::in(self::besteldagen($regels))],
             'tijdslot' => ['required', Rule::in(config('hapenhop.tijdsloten'))],
@@ -257,7 +259,7 @@ class BestellingController extends Controller
             'user_id' => $request->user()?->id,
             'naam' => $data['naam'],
             'email' => $data['email'],
-            'telefoon' => $data['telefoon'] ?? null,
+            'telefoon' => $data['telefoon'],
             'gewenste_datum' => $data['gewenste_datum'],
             'tijdslot' => $data['tijdslot'],
             'levering' => $data['levering'],

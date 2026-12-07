@@ -36,8 +36,9 @@
 
                 <div class="duo" style="margin-top: 20px;">
                     <div class="veld">
-                        <label for="telefoon">Telefoonnummer (optioneel)</label>
-                        <input type="tel" id="telefoon" name="telefoon" value="{{ old('telefoon') }}" maxlength="30">
+                        <label for="telefoon">Telefoonnummer *</label>
+                        <input type="tel" id="telefoon" name="telefoon" value="{{ old('telefoon') }}" required maxlength="30"
+                            autocomplete="tel" placeholder="Bijvoorbeeld 06 12345678">
                         @error('telefoon') <div class="fout">{{ $message }}</div> @enderror
                     </div>
                     <div class="veld">

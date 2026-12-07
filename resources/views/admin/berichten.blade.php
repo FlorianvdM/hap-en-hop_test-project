@@ -49,6 +49,10 @@
                             <td>
                                 {{ $bericht->naam }}<br>
                                 <a href="mailto:{{ $bericht->email }}">{{ $bericht->email }}</a>
+                                {{-- Oude berichten hebben nog geen telefoonnummer --}}
+                                @if ($bericht->telefoon)
+                                    <br><a href="tel:{{ preg_replace('/[^+\d]/', '', $bericht->telefoon) }}">{{ $bericht->telefoon }}</a>
+                                @endif
                             </td>
                             <td>{!! nl2br(e($bericht->bericht)) !!}</td>
                             <td>

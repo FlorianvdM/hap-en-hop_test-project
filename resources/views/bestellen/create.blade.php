@@ -30,9 +30,11 @@
                     </div>
                 </div>
 
+                {{-- Verplicht, zodat we je kunnen bellen als er iets is met je bestelling --}}
                 <div class="veld">
-                    <label for="telefoon">Telefoonnummer (optioneel)</label>
-                    <input type="text" id="telefoon" name="telefoon" value="{{ old('telefoon') }}">
+                    <label for="telefoon">Telefoonnummer *</label>
+                    <input type="tel" id="telefoon" name="telefoon" value="{{ old('telefoon') }}" required maxlength="30"
+                        autocomplete="tel" placeholder="Bijvoorbeeld 06 12345678">
                     @error('telefoon') <div class="fout">{{ $message }}</div> @enderror
                 </div>
             </section>
@@ -83,7 +85,7 @@
                             </div>
                         </label>
                         {{-- Bezorgen kan alleen bij pakketten. Zit er een los broodje in de winkelwagen, dan staat deze keuze uit. --}}
-                        <label class="tegel">
+                        <label class="tegel" @unless ($bezorgenMogelijk) style="opacity: 0.55; cursor: not-allowed;" @endunless>
                             <input type="radio" name="levering" value="bezorgen"
                                 @checked($bezorgenMogelijk && old('levering') === 'bezorgen') @disabled(! $bezorgenMogelijk)>
                             <div>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ContactBericht;
+use App\Rules\Telefoonnummer;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -29,6 +30,8 @@ class ContactController extends Controller
         $data = $request->validate([
             'naam' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:150'],
+            // Verplicht, zodat Hap & Hop altijd kan terugbellen
+            'telefoon' => ['required', 'string', 'max:30', new Telefoonnummer],
             'bericht' => ['required', 'string', 'min:10', 'max:2000'],
         ]);
 
@@ -51,7 +54,7 @@ class ContactController extends Controller
         $data = $request->validate([
             'naam' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:150'],
-            'telefoon' => ['nullable', 'string', 'max:30'],
+            'telefoon' => ['required', 'string', 'max:30', new Telefoonnummer],
             'datum' => ['required', 'date', 'after:today'],
             'personen' => ['required', 'integer', 'min:1', 'max:1000'],
             'gelegenheid' => ['required', Rule::in(array_keys(self::GELEGENHEDEN))],
@@ -70,10 +73,6 @@ class ContactController extends Controller
             'Bezorgadres: ' . $data['straat'] . ', ' . $data['postcode'] . ' ' . $data['plaats'],
         ];
 
-        if (! empty($data['telefoon'])) {
-            $regels[] = 'Telefoon: ' . $data['telefoon'];
-        }
-
         if (! empty($data['wensen'])) {
             $regels[] = '';
             $regels[] = 'Wensen: ' . $data['wensen'];
@@ -82,6 +81,7 @@ class ContactController extends Controller
         ContactBericht::create([
             'naam' => $data['naam'],
             'email' => $data['email'],
+            'telefoon' => $data['telefoon'],
             'bericht' => implode("\n", $regels),
         ]);
 

@@ -37,6 +37,14 @@
                 @error('email') <div class="fout">{{ $message }}</div> @enderror
             </div>
 
+            {{-- Verplicht, zodat we je ook kunnen terugbellen --}}
+            <div class="veld">
+                <label for="telefoon">Telefoonnummer *</label>
+                <input type="tel" id="telefoon" name="telefoon" placeholder="Bijvoorbeeld 06 12345678"
+                    value="{{ old('telefoon') }}" required maxlength="30" autocomplete="tel">
+                @error('telefoon') <div class="fout">{{ $message }}</div> @enderror
+            </div>
+
             <div class="veld">
                 <label for="bericht">Bericht *</label>
                 <textarea id="bericht" name="bericht" rows="6" placeholder="Typ je bericht..." style="min-height: 180px;"

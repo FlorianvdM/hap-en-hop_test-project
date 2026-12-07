@@ -11,6 +11,7 @@ class ContactBericht extends Model
     protected $fillable = [
         'naam',
         'email',
+        'telefoon', // verplicht in het contact- en cateringformulier
         'bericht',
         'gelezen',
     ];
