@@ -43,9 +43,14 @@ return [
     // Zet HAPHOP_MAIL_WACHTRIJ=true in .env en laat 'php artisan queue:work' draaien.
     'mail_wachtrij' => (bool) env('HAPHOP_MAIL_WACHTRIJ', false),
 
-    // Tijdvakken op donderdag waaruit de klant kiest bij ophalen of bezorgen (vanaf 12.00 uur).
-    // De eindtijd is nog niet bekend bij Hap & Hop: pas de lijst aan zodra dat wel zo is.
-    'tijdsloten' => ['12.00 - 13.00 uur', '13.00 - 14.00 uur', '14.00 - 15.00 uur', '15.00 - 16.00 uur'],
+    // Tijdvakken van een kwartier op donderdag, van 12.00 tot 14.00 uur, voor ophalen en bezorgen.
+    'tijdsloten' => [
+        '12.00 - 12.15 uur', '12.15 - 12.30 uur', '12.30 - 12.45 uur', '12.45 - 13.00 uur',
+        '13.00 - 13.15 uur', '13.15 - 13.30 uur', '13.30 - 13.45 uur', '13.45 - 14.00 uur',
+    ],
+
+    // Zoveel bestellingen passen er in één tijdvak. Daarna is het tijdvak vol.
+    'max_per_tijdslot' => (int) env('HAPHOP_MAX_PER_TIJDSLOT', 5),
 
     // Bezorgkosten op basis van de afstand vanaf het adres hierboven (zie app/Support/Bezorging.php).
     // Kosten = starttarief + aantal km x prijs per km. De km worden naar boven afgerond.
