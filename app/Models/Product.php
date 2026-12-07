@@ -20,6 +20,7 @@ class Product extends Model
         'allergenen',
         'afbeelding',
         'prijs',
+        'inkoopprijs', // wat Hap & Hop er zelf voor betaalt (leeg = niet ingevuld)
         'voorraad',
         'bestelbaar', // true = klanten kunnen dit product in de winkelwagen leggen
         'actief',

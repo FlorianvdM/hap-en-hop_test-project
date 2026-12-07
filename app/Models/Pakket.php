@@ -20,6 +20,7 @@ class Pakket extends Model
         'allergenen',
         'afbeelding',
         'prijs',
+        'inkoopprijs', // wat Hap & Hop er zelf voor betaalt (leeg = niet ingevuld)
         'voorraad',
         'aantal_personen',
         'actief',

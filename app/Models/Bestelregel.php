@@ -15,6 +15,7 @@ class Bestelregel extends Model
         'pakket_naam',
         'aantal',
         'prijs',
+        'inkoopprijs', // de inkoopprijs van het moment van bestellen
     ];
 
     public function bestelling(): BelongsTo
@@ -37,5 +38,11 @@ class Bestelregel extends Model
     protected function totaal(): Attribute
     {
         return Attribute::get(fn () => $this->aantal * $this->prijs);
+    }
+
+    /** Winst op deze regel: verkoopprijs min inkoopprijs. Geen inkoopprijs ingevuld = de hele prijs telt als winst. */
+    protected function winst(): Attribute
+    {
+        return Attribute::get(fn () => $this->aantal * ($this->prijs - (float) $this->inkoopprijs));
     }
 }

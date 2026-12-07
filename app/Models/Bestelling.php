@@ -74,8 +74,7 @@ class Bestelling extends Model
             return null;
         }
 
-        return $this->straat . "
-" . trim($this->postcode . ' ' . $this->plaats);
+        return $this->straat . "\n" . trim($this->postcode . ' ' . $this->plaats);
     }
 
     public function leveringTekst(): string
@@ -93,5 +92,11 @@ class Bestelling extends Model
         return Attribute::get(
             fn () => $this->regels->sum(fn ($regel) => $regel->aantal * $regel->prijs) + (float) $this->bezorgkosten
         );
+    }
+
+    /** Winst van de hele bestelling. De bezorgkosten tellen niet mee, die zijn voor de bezorging zelf. */
+    protected function winst(): Attribute
+    {
+        return Attribute::get(fn () => $this->regels->sum(fn ($regel) => $regel->winst));
     }
 }
