@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Mail\BestellingVerzonden;
 use App\Models\Bestelling;
 use App\Models\ContactBericht;
+use App\Models\GeslotenDag;
 use App\Models\Pakket;
 use App\Models\Product;
 use App\Models\User;
@@ -298,6 +299,8 @@ class AdminController extends Controller
         return view('admin.instellingen', [
             'beheerders' => User::where('is_admin', true)->orderBy('name')->get(),
             'onderhoud' => Onderhoud::aan(),
+            // Donderdagen die dicht staan, vanaf vandaag
+            'geslotenDagen' => GeslotenDag::whereDate('datum', '>=', today())->orderBy('datum')->get(),
             'qrUrl' => QrCode::url(),
             'qrLokaal' => QrCode::isLokaal(),
             'qrSvg' => QrCode::svg(),

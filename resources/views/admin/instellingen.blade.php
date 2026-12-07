@@ -96,6 +96,63 @@
         </form>
     </section>
 
+    {{-- Donderdagen dicht zetten: die kunnen klanten dan niet meer kiezen in het bestelformulier --}}
+    <section class="profiel-details" style="max-width: 760px;">
+        <h2>Gesloten donderdagen</h2>
+        <p class="muted" style="margin-bottom: 12px;">
+            Zijn jullie op een donderdag dicht, bijvoorbeeld met kerst? Zet hem hier dicht. Klanten kunnen die dag dan
+            niet meer kiezen, en in het bestelformulier staat dat jullie dicht zijn.
+        </p>
+
+        <form method="POST" action="{{ route('admin.gesloten.store') }}" class="acties" style="margin-bottom: 16px; align-items: flex-end;">
+            @csrf
+            <div>
+                <label for="gesloten-datum">Donderdag</label>
+                <input type="date" id="gesloten-datum" name="datum" value="{{ old('datum') }}"
+                       min="{{ now()->format('Y-m-d') }}" required>
+            </div>
+            <div>
+                <label for="gesloten-reden">Reden (optioneel)</label>
+                <input type="text" id="gesloten-reden" name="reden" value="{{ old('reden') }}" maxlength="100"
+                       placeholder="Bijvoorbeeld: Kerst">
+            </div>
+            <button type="submit" class="knop">Dicht zetten</button>
+        </form>
+        @error('datum') <div class="fout" style="margin-bottom: 12px;">{{ $message }}</div> @enderror
+        @error('reden') <div class="fout" style="margin-bottom: 12px;">{{ $message }}</div> @enderror
+
+        @if ($geslotenDagen->isEmpty())
+            <p class="muted">Er staan geen donderdagen dicht.</p>
+        @else
+            <div class="tabel-wrap" style="margin-bottom: 0;">
+                <table class="tabel-kaarten">
+                    <thead>
+                        <tr>
+                            <th>Datum</th>
+                            <th>Reden</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($geslotenDagen as $geslotenDag)
+                            <tr>
+                                <td data-label="Datum">{{ ucfirst($geslotenDag->datum->locale('nl')->translatedFormat('l j F Y')) }}</td>
+                                <td data-label="Reden">{{ $geslotenDag->reden ?: '-' }}</td>
+                                <td data-label="">
+                                    <form method="POST" action="{{ route('admin.gesloten.destroy', $geslotenDag) }}">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="knop knop-klein knop-licht">Weer open zetten</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        @endif
+    </section>
+
     <section class="profiel-details" style="max-width: 760px;">
         <h2>QR-code naar de bestelpagina</h2>
         <p class="muted" style="margin-bottom: 12px;">

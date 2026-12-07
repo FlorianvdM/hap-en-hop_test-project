@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminGebruikerController;
+use App\Http\Controllers\AdminGeslotenDagController;
 use App\Http\Controllers\AdminPakketController;
 use App\Http\Controllers\AdminProductController;
 use App\Http\Controllers\AdminReviewController;
@@ -112,6 +113,9 @@ Route::middleware(['auth', IsAdmin::class])
         Route::get('/instellingen', [AdminController::class, 'instellingen'])->name('instellingen');
         Route::post('/instellingen/onderhoud', [AdminController::class, 'onderhoudWisselen'])->name('onderhoud');
         Route::get('/instellingen/qr-code', [AdminController::class, 'qrCode'])->name('qr');
+        // Donderdagen dicht zetten (bijvoorbeeld kerst) en weer open zetten
+        Route::post('/instellingen/gesloten', [AdminGeslotenDagController::class, 'store'])->name('gesloten.store');
+        Route::delete('/instellingen/gesloten/{geslotenDag}', [AdminGeslotenDagController::class, 'destroy'])->name('gesloten.destroy');
 
         Route::resource('pakketten', AdminPakketController::class)
             ->except('show')
