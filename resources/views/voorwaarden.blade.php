@@ -29,7 +29,7 @@
         <h2>Bestellen</h2>
         <ul>
             <li>Je bestelling is definitief zodra je de bevestiging per e-mail hebt ontvangen.</li>
-            <li>Broodjes zijn er alleen op donderdag. Bestel ze voor 10.30 uur, dan kun je ze vanaf 12.00 uur ophalen of laten bezorgen.</li>
+            <li>Broodjes zijn er alleen op donderdag. Bestel ze voor 10.30 uur, dan kun je ze tussen 12.00 en 14.00 uur ophalen.</li>
             <li>Pakketten zijn er ook alleen op donderdag. Bestel ze minstens een dag van tevoren.</li>
             <li>Catering spreken we per aanvraag met je af, ook de prijs.</li>
         </ul>
@@ -51,10 +51,13 @@
             onze bestellingen.
         </p>
 
+        {{-- Pakketten: vast tarief. Losse broodjes: alleen ophalen. Catering: altijd bezorgen, kosten in overleg. --}}
         <h2>Ophalen en bezorgen</h2>
         <p>
-            Ophalen doe je op {{ config('hapenhop.adres') }}. Wij bezorgen in Houten en omgeving op het adres dat je
-            bij de bestelling opgeeft. Bezorgen kost {{ \App\Support\Bezorging::uitleg() }}, gerekend vanaf ons adres. Je ziet het bedrag voordat je bestelt. Zorg dat er op dat moment iemand is om de bestelling aan te nemen.
+            Ophalen doe je op {{ config('hapenhop.adres') }}. Pakketten bezorgen wij in Houten en omgeving op het adres dat je
+            opgeeft. Bezorgen kost {{ \App\Support\Bezorging::uitleg() }}, gerekend vanaf ons adres. Je ziet het bedrag voordat je bestelt.
+            Losse broodjes bezorgen we niet. Catering bezorgen we altijd; de bezorgkosten daarvan spreken we per aanvraag af.
+            Zorg dat er op het moment van bezorgen iemand is om de bestelling aan te nemen.
         </p>
 
         <h2>Allergenen en dieetwensen</h2>

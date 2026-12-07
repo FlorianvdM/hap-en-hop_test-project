@@ -24,8 +24,9 @@
                 <strong>Bestellingen:</strong> naam, e-mailadres, telefoonnummer (optioneel), gewenste datum, of je ophaalt of laat bezorgen (bij bezorgen ook je adres) en je
                 opmerking. Dat gebruiken we om je bestelling voor te bereiden en contact met je op te nemen.
             </li>
+            {{-- Catering wordt altijd bezorgd, dus daar slaan we ook het adres op --}}
             <li>
-                <strong>Contactformulier:</strong> naam, e-mailadres en je bericht. Dat gebruiken we om je vraag te
+                <strong>Contactformulier:</strong> naam, e-mailadres en je bericht (bij een cateringaanvraag ook je bezorgadres). Dat gebruiken we om je vraag te
                 beantwoorden.
             </li>
             <li>
@@ -51,7 +52,7 @@
             dienstverlening, zoals onze hostingprovider, onze e-mailprovider en, bij online betalen, onze betaalprovider.
         </p>
         <p>
-            Laat je bezorgen, dan sturen we je bezorgadres (zonder je naam) naar PDOK van het Kadaster en naar
+            Laat je een pakket bezorgen, dan sturen we je bezorgadres (zonder je naam) naar PDOK van het Kadaster en naar
             openrouteservice. Die rekenen de afstand uit, zodat we de bezorgkosten kunnen bepalen.
         </p>
 

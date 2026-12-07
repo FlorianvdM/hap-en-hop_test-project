@@ -14,7 +14,7 @@
     <div class="vragen">
         <details>
             <summary>Wanneer kan ik broodjes bestellen?</summary>
-            <p>Broodjes zijn er elke donderdag. Bestel voor 10.30 uur, dan kun je ze vanaf 12.00 uur ophalen of laten bezorgen.
+            <p>Broodjes zijn er elke donderdag. Bestel voor 10.30 uur, dan kun je ze tussen 12.00 en 14.00 uur ophalen.
                 Je kunt ook al een donderdag later kiezen.</p>
         </details>
 
@@ -30,9 +30,10 @@
                 dan maken we een voorstel met de prijs.</p>
         </details>
 
+        {{-- Pakketten: vast tarief per km. Losse broodjes: niet. Catering: altijd, kosten in overleg. --}}
         <details>
             <summary>Bezorgen jullie?</summary>
-            <p>Ja, wij bezorgen vanaf Houten voor {{ \App\Support\Bezorging::uitleg() }}. Bij het bestellen zie je meteen wat het voor jouw adres kost. Je kunt je bestelling ook zelf ophalen op {{ config('hapenhop.adres') }}.</p>
+            <p>Ja, pakketten bezorgen we vanaf Houten voor {{ \App\Support\Bezorging::uitleg() }}. Bij het bestellen zie je meteen wat het voor jouw adres kost. Losse broodjes bezorgen we niet; wil je dat toch, neem dan even contact met ons op. Catering bezorgen we altijd, de bezorgkosten daarvan spreken we samen met je af. Je kunt je bestelling ook zelf ophalen op {{ config('hapenhop.adres') }}.</p>
         </details>
 
         <details>
