@@ -68,6 +68,8 @@ class AdminPakketController extends Controller
             'beschrijving' => ['nullable', 'string', 'max:1000'],
             'allergenen' => ['nullable', 'string', 'max:255'],
             'prijs' => ['required', 'numeric', 'min:0', 'max:99999'],
+            // Inkoopprijs is optioneel; leeg = nog niet ingevuld
+            'inkoopprijs' => ['nullable', 'numeric', 'min:0', 'max:99999'],
             'voorraad' => ['nullable', 'integer', 'min:0', 'max:99999'],
             'actief' => ['required', 'boolean'],
             'afbeelding' => Afbeeldingen::REGEL,

@@ -67,6 +67,8 @@ class AdminProductController extends Controller
             'beschrijving' => ['nullable', 'string', 'max:255'],
             'allergenen' => ['nullable', 'string', 'max:255'],
             'prijs' => ['required', 'numeric', 'min:0', 'max:99999'],
+            // Inkoopprijs is optioneel; leeg = nog niet ingevuld
+            'inkoopprijs' => ['nullable', 'numeric', 'min:0', 'max:99999'],
             'voorraad' => ['nullable', 'integer', 'min:0', 'max:99999'],
             'bestelbaar' => ['sometimes', 'boolean'],
             'actief' => ['required', 'boolean'],

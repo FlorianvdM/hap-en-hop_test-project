@@ -31,6 +31,14 @@
         <input type="number" id="prijs" name="prijs" step="0.01" min="0" value="{{ old('prijs', $pakket->prijs) }}" required>
         @error('prijs') <div class="fout">{{ $message }}</div> @enderror
 
+        {{-- Inkoopprijs: alleen voor beheerders, nodig voor de winst op het dashboard --}}
+        <label for="inkoopprijs">Inkoopprijs (&euro;)</label>
+        <input type="number" id="inkoopprijs" name="inkoopprijs" step="0.01" min="0" value="{{ old('inkoopprijs', $pakket->inkoopprijs) }}"
+               placeholder="Wat Hap & Hop er zelf voor betaalt">
+        @error('inkoopprijs') <div class="fout">{{ $message }}</div> @enderror
+        <p class="muted">Alleen zichtbaar voor beheerders. Hiermee rekent het dashboard de winst uit. Leeg = de hele prijs telt als winst.
+            Pas je de inkoopprijs later aan, dan blijven oude bestellingen hun oude inkoopprijs houden.</p>
+
         <label for="voorraad">Voorraad (aantal beschikbaar)</label>
         <input type="number" id="voorraad" name="voorraad" min="0" max="99999" step="1"
                value="{{ old('voorraad', $pakket->voorraad) }}" placeholder="Leeg = onbeperkt">
