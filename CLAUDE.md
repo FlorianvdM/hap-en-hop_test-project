@@ -26,7 +26,7 @@ Schoolproject van Flo (MBO Utrecht, BE-Backend).
 
 ## Structuur
 - Controllers: `app/Http/Controllers` (beheer: `Admin*Controller`). Modellen: `app/Models`.
-- Hulpklassen: `app/Support` (`Winkelwagen`, `Onderhoud`).
+- Hulpklassen: `app/Support` (`Winkelwagen`, `Onderhoud`). Eigen validatieregels: `app/Rules`.
 - Views: `resources/views`. Herbruikbare onderdelen in `resources/views/components`
   (`<x-header />`, `<x-icon />`, `<x-favicon />`, ...). Layouts: `layouts/app` (publiek) en `layouts/admin`.
 - Verwijderknoppen in het beheer gebruiken `data-bevestig="..."` op het formulier (eigen pop-up).
@@ -52,6 +52,10 @@ Schoolproject van Flo (MBO Utrecht, BE-Backend).
   (klant neemt zelf contact op als hij het toch bezorgd wil hebben).
 - Catering wordt altijd bezorgd, zonder afstandsgrens: het cateringformulier vraagt een adres.
   De bezorgkosten spreken de beheerders zelf met de klant af (niet op de site).
+- Telefoon en e-mail zijn verplicht bij bestellen, catering en contact (regel: `app/Rules/Telefoonnummer.php`,
+  alleen Nederlandse nummers). Inloggen en registreren blijven alleen met e-mail.
+- Keuken: per donderdag een rooster met een kolom per tijdvak (ook lege). Oude bestellingen zonder tijdvak
+  staan in de kolom "Zonder tijdvak". Stijl in `public/css/keuken.css`.
 - Inkoopprijs: pakketten en producten hebben een inkoopprijs (alleen voor beheerders). De bestelregel bewaart
   de inkoopprijs van het moment van bestellen. Winst = verkoopprijs min inkoopprijs, zonder bezorgkosten.
 

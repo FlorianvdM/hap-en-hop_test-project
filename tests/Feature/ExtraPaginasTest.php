@@ -18,6 +18,7 @@ class ExtraPaginasTest extends TestCase
         return $extra + [
             'naam' => 'Fatima',
             'email' => 'fatima@example.com',
+            'telefoon' => '0612345678',
             'datum' => now()->addWeek()->toDateString(),
             'personen' => 25,
             'gelegenheid' => 'werk',
@@ -31,7 +32,7 @@ class ExtraPaginasTest extends TestCase
 
     public function test_contactformulier_slaat_spam_van_bots_niet_op(): void
     {
-        $bericht = ['naam' => 'Bot', 'email' => 'bot@example.com', 'bericht' => 'Koop goedkope horloges hier'];
+        $bericht = ['naam' => 'Bot', 'email' => 'bot@example.com', 'telefoon' => '0612345678', 'bericht' => 'Koop goedkope horloges hier'];
 
         $this->post(route('contact.store'), $bericht + ['website' => 'http://spam.example'])
             ->assertRedirect(route('contact'))

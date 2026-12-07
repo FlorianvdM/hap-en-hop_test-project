@@ -31,6 +31,7 @@ class NieuweAfsprakenTest extends TestCase
         return $extra + [
             'naam' => 'Test Klant',
             'email' => 'klant@example.com',
+            'telefoon' => '0612345678',
             'gewenste_datum' => now()->next('Thursday')->toDateString(),
             'tijdslot' => config('hapenhop.tijdsloten')[0],
             'levering' => 'ophalen',
@@ -92,7 +93,7 @@ class NieuweAfsprakenTest extends TestCase
     public function test_catering_vraagt_altijd_een_adres_zonder_afstandsgrens(): void
     {
         $aanvraag = [
-            'naam' => 'Fatima', 'email' => 'fatima@example.com', 'datum' => now()->addWeek()->toDateString(),
+            'naam' => 'Fatima', 'email' => 'fatima@example.com', 'telefoon' => '0612345678', 'datum' => now()->addWeek()->toDateString(),
             'personen' => 20, 'gelegenheid' => 'werk',
         ];
 

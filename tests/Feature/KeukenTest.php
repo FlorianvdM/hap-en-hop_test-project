@@ -128,7 +128,7 @@ class KeukenTest extends TestCase
     {
         $pakket = Pakket::firstOrFail();
         $gegevens = [
-            'naam' => 'Test', 'email' => 'test@example.com',
+            'naam' => 'Test', 'email' => 'test@example.com', 'telefoon' => '0612345678',
             'gewenste_datum' => now()->next('Thursday')->toDateString(),
             'tijdslot' => config('hapenhop.tijdsloten')[0],
         ];
@@ -152,7 +152,7 @@ class KeukenTest extends TestCase
     {
         $pakket = Pakket::firstOrFail();
         $gegevens = [
-            'naam' => 'Test', 'email' => 'test@example.com',
+            'naam' => 'Test', 'email' => 'test@example.com', 'telefoon' => '0612345678',
             'gewenste_datum' => now()->next('Thursday')->toDateString(),
             'tijdslot' => config('hapenhop.tijdsloten')[0],
         ];
@@ -182,7 +182,7 @@ class KeukenTest extends TestCase
         // 1,50 + 5 x 0,75 = 5,25
         config(['hapenhop.bezorging.starttarief' => 1.50, 'hapenhop.bezorging.per_km' => 0.75]);
         $pakket = Pakket::firstOrFail();
-        $gegevens = ['naam' => 'Test', 'email' => 'test@example.com', 'gewenste_datum' => now()->next('Thursday')->toDateString(), 'tijdslot' => config('hapenhop.tijdsloten')[0]];
+        $gegevens = ['naam' => 'Test', 'email' => 'test@example.com', 'telefoon' => '0612345678', 'gewenste_datum' => now()->next('Thursday')->toDateString(), 'tijdslot' => config('hapenhop.tijdsloten')[0]];
 
         // Ook als de klant zelf bezorgkosten meestuurt, telt alleen het bedrag dat de website uitrekent
         $this->withSession(['winkelwagen' => [$pakket->id => 1]])->post(route('bestellen.store'), $gegevens + [

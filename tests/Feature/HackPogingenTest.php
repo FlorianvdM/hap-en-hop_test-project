@@ -99,6 +99,7 @@ class HackPogingenTest extends TestCase
         $this->post('/contact', [
             'naam' => $script,
             'email' => 'x@example.com',
+            'telefoon' => '0612345678',
             'bericht' => $script . ' en nog wat tekst',
         ])->assertRedirect();
 
@@ -165,6 +166,7 @@ class HackPogingenTest extends TestCase
         $this->post('/bestellen', [
             'naam' => 'Slimmerik',
             'email' => 'slim@example.com',
+            'telefoon' => '0612345678',
             'gewenste_datum' => now()->next('Thursday')->toDateString(),
             'levering' => 'ophalen',
             'tijdslot' => config('hapenhop.tijdsloten')[0],

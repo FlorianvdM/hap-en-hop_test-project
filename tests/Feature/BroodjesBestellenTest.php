@@ -42,6 +42,7 @@ class BroodjesBestellenTest extends TestCase
         return [
             'naam' => 'Test Klant',
             'email' => 'klant@example.com',
+            'telefoon' => '0612345678',
             // Broodjes zijn er alleen op donderdag
             'gewenste_datum' => now()->next('Thursday')->toDateString(),
             'tijdslot' => config('hapenhop.tijdsloten')[0],

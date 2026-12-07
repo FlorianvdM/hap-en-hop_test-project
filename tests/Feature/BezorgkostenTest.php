@@ -93,7 +93,7 @@ class BezorgkostenTest extends TestCase
     private function bestelGegevens(): array
     {
         return $this->adres + [
-            'naam' => 'Test', 'email' => 'test@example.com', 'levering' => 'bezorgen',
+            'naam' => 'Test', 'email' => 'test@example.com', 'telefoon' => '0612345678', 'levering' => 'bezorgen',
             'gewenste_datum' => now()->next('Thursday')->toDateString(), 'tijdslot' => config('hapenhop.tijdsloten')[0],
         ];
     }
