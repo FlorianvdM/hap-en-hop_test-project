@@ -1,0 +1,115 @@
+/* Keukenrooster: per donderdag een kolom per tijdvak, net als een schoolrooster.
+   Alleen geladen op de keukenpagina (resources/views/admin/keuken.blade.php). */
+
+/* Past het rooster niet op het scherm (telefoon, tablet), dan scroll je opzij */
+.rooster-wrap {
+    overflow-x: auto;
+    padding-bottom: 6px;
+}
+
+/* --kolommen komt uit de pagina: het aantal tijdvakken van die dag */
+.rooster {
+    display: grid;
+    grid-template-columns: repeat(var(--kolommen), minmax(190px, 1fr));
+    gap: 10px;
+    min-width: max-content;
+}
+
+.rooster-kolom {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--bos-tint);
+    border-radius: 12px;
+    padding: 8px;
+    min-height: 120px;
+}
+
+/* Bovenaan elke kolom: het tijdvak en hoe vol het is (bijvoorbeeld 3/5) */
+.rooster-kop {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 4px 6px 8px;
+    border-bottom: 2px solid var(--bos);
+    font-size: 15px;
+}
+.rooster-kop span {
+    font-size: 13px;
+    color: var(--inkt-zacht);
+}
+.rooster-kop span.vol {
+    color: var(--fout);
+    font-weight: 700;
+}
+
+/* Een bestelling als kaartje. De gekleurde rand links laat de status zien. */
+.rooster-kaart {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--wit);
+    border: 1px solid var(--lijn);
+    border-left: 5px solid var(--lijn);
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+.rooster-kaart[data-status="nieuw"] {
+    border-left-color: #e2b100;
+}
+.rooster-kaart[data-status="in-behandeling"] {
+    border-left-color: #3b82f6;
+}
+.rooster-kaart[data-status="klaar"] {
+    border-left-color: #14947f;
+}
+
+.rooster-regels {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rooster-opmerking {
+    margin: 0;
+    font-style: italic;
+    color: var(--inkt-zacht);
+}
+
+.rooster-kaart .status-select {
+    width: 100%;
+}
+
+.rooster-leeg {
+    margin: 6px;
+    font-size: 13px;
+    color: var(--inkt-zacht);
+}
+
+/* Afdrukken: liggend A4, zodat alle kolommen naast elkaar passen */
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 10mm;
+    }
+    .rooster-wrap {
+        overflow: visible;
+    }
+    .rooster {
+        min-width: 0;
+        grid-template-columns: repeat(var(--kolommen), 1fr);
+        gap: 4px;
+    }
+    .rooster-kolom {
+        background: none;
+        border: 1px solid #999;
+        padding: 4px;
+    }
+    .rooster-kaart {
+        font-size: 10px;
+        padding: 5px;
+        break-inside: avoid;
+    }
+}

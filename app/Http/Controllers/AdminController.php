@@ -77,12 +77,28 @@ class AdminController extends Controller
             ->orderBy('id')
             ->get();
 
+        $tijdsloten = config('hapenhop.tijdsloten');
+
         $dagen = $bestellingen->groupBy(fn ($bestelling) => $bestelling->gewenste_datum->toDateString())
-            ->map(function ($groep) {
+            ->map(function ($groep) use ($tijdsloten) {
+                // Het rooster: per tijdvak een kolom, in de volgorde van de dag (12.00, 12.15, ...).
+                // Ook lege tijdvakken krijgen een kolom, zodat je ziet waar nog plek is.
+                $kolommen = [];
+                foreach ($tijdsloten as $slot) {
+                    $kolommen[$slot] = $groep->where('tijdslot', $slot)->values();
+                }
+
+                // Oude bestellingen zonder (of met een oud) tijdvak komen in een extra kolom aan het eind
+                $overig = $groep->reject(fn ($bestelling) => in_array($bestelling->tijdslot, $tijdsloten, true));
+                if ($overig->isNotEmpty()) {
+                    $kolommen['Zonder tijdvak'] = $overig->values();
+                }
+
                 return [
                     'datum' => $groep->first()->gewenste_datum,
-                    'bestellingen' => $groep,
-                    'bezorgen' => $groep->reject->wordtOpgehaald(),
+                    'kolommen' => $kolommen,
+                    // Bezorglijst op volgorde van tijdvak, zodat de bezorger van boven naar beneden kan werken
+                    'bezorgen' => $groep->reject->wordtOpgehaald()->sortBy(fn ($bestelling) => $bestelling->tijdslot ?? 'zzz'),
                     'pakketten' => $groep->flatMap->regels
                         ->groupBy('pakket_naam')
                         ->map(fn ($regels) => $regels->sum('aantal'))

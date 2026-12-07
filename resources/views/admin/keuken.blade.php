@@ -2,7 +2,7 @@
 
 @section('title', 'Keuken | Hap & Hop')
 @section('paginatitel', 'Keuken')
-@section('subtitel', 'Openstaande bestellingen per gewenste datum, met het totaal per pakket of broodje, de dieetwensen en de bezorglijst. Zet een bestelling op Klaar als hij opgehaald of bezorgd kan worden.')
+@section('subtitel', 'Het rooster per donderdag: elke kolom is een tijdvak van een kwartier. Bovenaan staat wat je in totaal moet maken. Zet een bestelling op Klaar als hij opgehaald of bezorgd kan worden.')
 
 @section('acties')
     @if ($datum)
@@ -12,6 +12,11 @@
 @endsection
 
 @section('content')
+    {{-- Eigen stijlblad voor het rooster (alleen nodig op deze pagina) --}}
+    <link rel="stylesheet" href="{{ asset('css/keuken.css') }}">
+
+    @php($max = config('hapenhop.max_per_tijdslot'))
+
     @forelse ($dagen as $dag)
         <section class="dag">
             <div class="dag-kop">
@@ -30,44 +35,50 @@
                 </ul>
             </div>
 
-            <div class="tabel-wrap">
-                <table class="tabel-kaarten">
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Klant</th>
-                            <th>Bestelling</th>
-                            <th>Levering</th>
-                            <th>Dieetwensen</th>
-                            <th>Opmerking</th>
-                            <th class="geen-print">Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach ($dag['bestellingen'] as $bestelling)
-                            <tr>
-                                <td data-label="#">{{ $bestelling->id }}</td>
-                                <td data-label="Klant">{{ $bestelling->naam }}</td>
-                                <td data-label="Bestelling">
-                                    <div>
+            {{-- Het rooster: een kolom per tijdvak, net als een schoolrooster. Op een smal scherm scroll je opzij. --}}
+            <div class="rooster-wrap">
+                <div class="rooster" style="--kolommen: {{ count($dag['kolommen']) }};">
+                    @foreach ($dag['kolommen'] as $tijdvak => $bestellingen)
+                        <div class="rooster-kolom">
+                            <div class="rooster-kop">
+                                <strong>{{ str_replace(' uur', '', $tijdvak) }}</strong>
+                                {{-- Hoe vol is dit kwartier? Bij "Zonder tijdvak" geldt geen maximum. --}}
+                                @if ($tijdvak === 'Zonder tijdvak')
+                                    <span>{{ $bestellingen->count() }}</span>
+                                @else
+                                    <span class="{{ $bestellingen->count() >= $max ? 'vol' : '' }}">{{ $bestellingen->count() }}/{{ $max }}</span>
+                                @endif
+                            </div>
+
+                            @forelse ($bestellingen as $bestelling)
+                                {{-- data-status geeft de kaart een gekleurde rand (zie keuken.css) --}}
+                                <article class="rooster-kaart" data-status="{{ str_replace(' ', '-', $bestelling->status) }}">
+                                    <strong>#{{ $bestelling->id }} {{ $bestelling->naam }}</strong>
+
+                                    <ul class="rooster-regels">
                                         @foreach ($bestelling->regels as $regel)
-                                            {{ $regel->aantal }}&times; {{ $regel->pakket_naam }}<br>
+                                            <li>{{ $regel->aantal }}&times; {{ $regel->pakket_naam }}</li>
                                         @endforeach
+                                    </ul>
+
+                                    <div class="rooster-levering">
+                                        @include('admin.partials.levering', ['bestelling' => $bestelling])
                                     </div>
-                                </td>
-                                <td data-label="Levering"><div>@include('admin.partials.levering', ['bestelling' => $bestelling])</div></td>
-                                <td data-label="Dieetwensen">
-                                    <div>
-                                        @forelse (($bestelling->dieetwensen ?? []) as $wens)
-                                            <span class="status dieet-label">{{ ucfirst($wens) }}</span>
-                                        @empty
-                                            -
-                                        @endforelse
-                                    </div>
-                                </td>
-                                <td data-label="Opmerking">{{ $bestelling->opmerking ?: '-' }}</td>
-                                <td data-label="Status" class="geen-print">
-                                    <form method="POST" action="{{ route('admin.bestellingen.status', $bestelling) }}">
+
+                                    @if (! empty($bestelling->dieetwensen))
+                                        <div>
+                                            @foreach ($bestelling->dieetwensen as $wens)
+                                                <span class="status dieet-label">{{ \App\Http\Controllers\BestellingController::DIEETWENSEN[$wens] ?? ucfirst($wens) }}</span>
+                                            @endforeach
+                                        </div>
+                                    @endif
+
+                                    @if ($bestelling->opmerking)
+                                        <p class="rooster-opmerking">{{ $bestelling->opmerking }}</p>
+                                    @endif
+
+                                    {{-- De keuken kiest nieuw, in behandeling of klaar. Verzonden kan alleen bij Bestellingen. --}}
+                                    <form method="POST" action="{{ route('admin.bestellingen.status', $bestelling) }}" class="geen-print">
                                         @csrf
                                         @method('PATCH')
                                         <select name="status" aria-label="Status van bestelling #{{ $bestelling->id }}"
@@ -80,22 +91,26 @@
                                             @endforeach
                                         </select>
                                     </form>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                                </article>
+                            @empty
+                                <p class="rooster-leeg">Geen bestellingen</p>
+                            @endforelse
+                        </div>
+                    @endforeach
+                </div>
             </div>
 
-            {{-- Bezorglijst: alle adressen van deze dag bij elkaar --}}
+            {{-- Bezorglijst: alle adressen van deze dag, op volgorde van tijdvak --}}
             @if ($dag['bezorgen']->isNotEmpty())
                 <div class="bezorglijst">
                     <h3>Bezorgen ({{ $dag['bezorgen']->count() }})</h3>
                     <ol>
                         @foreach ($dag['bezorgen'] as $bestelling)
                             <li>
-                                <strong>#{{ $bestelling->id }} {{ $bestelling->naam }}</strong>
-                                @if ($bestelling->telefoon) &middot; {{ $bestelling->telefoon }} @endif
+                                <strong>{{ $bestelling->tijdslot ? str_replace(' uur', '', $bestelling->tijdslot) . ' · ' : '' }}#{{ $bestelling->id }} {{ $bestelling->naam }}</strong>
+                                @if ($bestelling->telefoon)
+                                    &middot; <a href="tel:{{ preg_replace('/[^+\d]/', '', $bestelling->telefoon) }}">{{ $bestelling->telefoon }}</a>
+                                @endif
                                 <address>{!! nl2br(e($bestelling->bezorgadres() ?? 'Geen adres opgegeven')) !!}</address>
                                 <span class="muted">
                                     @foreach ($bestelling->regels as $regel)
