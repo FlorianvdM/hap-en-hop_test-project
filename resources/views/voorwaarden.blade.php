@@ -5,7 +5,7 @@
 
 @section('kop')
     <x-pagina-kop titel="Algemene voorwaarden">
-        Deze voorwaarden gelden voor elke bestelling bij Hap &amp; Hop. Laatst bijgewerkt: 19 november 2026.
+        Deze voorwaarden gelden voor elke bestelling bij Hap &amp; Hop. Laatst bijgewerkt: 7 december 2026.
     </x-pagina-kop>
 @endsection
 

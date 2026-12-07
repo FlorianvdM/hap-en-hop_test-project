@@ -12,7 +12,13 @@
     <p style="margin: 0 0 16px;">
         <strong>Bestelnummer:</strong> #{{ $bestelling->id }}<br>
         <strong>Gewenste datum:</strong> {{ $bestelling->gewenste_datum->format('d-m-Y') }}{{ $bestelling->tijdslot ? ', ' . $bestelling->tijdslot : '' }}<br>
-        <strong>Levering:</strong> {{ $bestelling->leveringTekst() }}
+        <strong>Levering:</strong> {{ $bestelling->leveringTekst() }}<br>
+        {{-- Waar de klant moet zijn, of waar wij naartoe komen --}}
+        @if ($bestelling->wordtOpgehaald())
+            <strong>Ophalen op:</strong> {{ config('hapenhop.adres') }}
+        @else
+            <strong>Bezorgadres:</strong> {{ $bestelling->straat }}, {{ $bestelling->postcode }} {{ $bestelling->plaats }}
+        @endif
     </p>
 
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin: 0 0 16px; border-top: 1px solid #e5e7eb;">
@@ -38,7 +44,8 @@
 
     @if (! empty($bestelling->dieetwensen))
         <p style="margin: 0 0 12px;">
-            <strong>Dieetwensen:</strong> {{ implode(', ', array_map('ucfirst', $bestelling->dieetwensen)) }}
+            {{-- Dezelfde namen als in het bestelformulier, bijvoorbeeld "Halal" --}}
+            <strong>Dieetwensen:</strong> {{ implode(', ', array_map(fn ($wens) => \App\Http\Controllers\BestellingController::DIEETWENSEN[$wens] ?? ucfirst($wens), $bestelling->dieetwensen)) }}
         </p>
     @endif
 
@@ -48,6 +55,11 @@
             {!! nl2br(e($bestelling->opmerking)) !!}
         </p>
     @endif
+
+    {{-- Online betalen is er nog niet, dus de klant betaalt bij ophalen of bezorgen --}}
+    <p style="margin: 0 0 12px;">
+        <strong>Betalen:</strong> bij het {{ $bestelling->wordtOpgehaald() ? 'ophalen' : 'bezorgen' }}, met pin, contant of op factuur (voor zakelijke klanten).
+    </p>
 
     <p style="margin: 16px 0 0;">
         Klopt er iets niet of wil je iets wijzigen? Beantwoord dan gewoon deze e-mail.
