@@ -1,19 +1,20 @@
 @extends('layouts.admin')
 
-@section('title', 'Producten | Hap & Hop')
-@section('paginatitel', 'Producten')
+{{-- In de code heet dit "producten", voor de beheerders "Broodjes" (net als op de website) --}}
+@section('title', 'Broodjes | Hap & Hop')
+@section('paginatitel', 'Broodjes')
 @section('subtitel')
-    Bestelbare producten staan op de pagina Broodjes, met een vaste prijs en een knop "In winkelwagen". Producten die niet bestelbaar zijn staan niet op de website.
+    Bestelbare broodjes staan op de pagina Broodjes, met een vaste prijs en een knop "In winkelwagen". Broodjes die niet bestelbaar zijn staan niet op de website.
 @endsection
 
 @section('acties')
-    <a class="knop knop-licht" href="{{ route('producten') }}" target="_blank" rel="noopener">Bekijk pagina Producten</a>
-    <a class="knop" href="{{ route('admin.producten.create') }}">Product toevoegen</a>
+    <a class="knop knop-licht" href="{{ route('producten') }}" target="_blank" rel="noopener">Bekijk pagina Broodjes</a>
+    <a class="knop" href="{{ route('admin.producten.create') }}">Broodje toevoegen</a>
 @endsection
 
 @section('content')
     @if ($producten->isEmpty())
-        <p>Er zijn nog geen producten.</p>
+        <p>Er zijn nog geen broodjes.</p>
     @else
         <div class="tabel-wrap">
             <table class="tabel-kaarten">
@@ -46,8 +47,8 @@
                                     <a class="knop knop-klein knop-licht"
                                         href="{{ route('admin.producten.edit', $product) }}">Wijzigen</a>
                                     <form method="POST" action="{{ route('admin.producten.destroy', $product) }}"
-                                        data-bevestig-titel="Product verwijderen?"
-                                        data-bevestig="Weet je zeker dat je dit product wilt verwijderen?">
+                                        data-bevestig-titel="Broodje verwijderen?"
+                                        data-bevestig="Weet je zeker dat je dit broodje wilt verwijderen?">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="knop knop-klein knop-gevaar">Verwijderen</button>

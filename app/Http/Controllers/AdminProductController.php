@@ -28,7 +28,7 @@ class AdminProductController extends Controller
 
         return redirect()
             ->route('admin.producten.index')
-            ->with('succes', 'Product toegevoegd.');
+            ->with('succes', 'Broodje toegevoegd.');
     }
 
     public function edit(Product $product)
@@ -42,14 +42,14 @@ class AdminProductController extends Controller
 
         return redirect()
             ->route('admin.producten.index')
-            ->with('succes', 'Product bijgewerkt.');
+            ->with('succes', 'Broodje bijgewerkt.');
     }
 
     public function destroy(Product $product)
     {
-        // Een product dat in bestellingen voorkomt, bewaren we: de bestelgeschiedenis blijft dan kloppen
+        // Een broodje dat in bestellingen voorkomt, bewaren we: de bestelgeschiedenis blijft dan kloppen
         if ($product->bestelregels()->exists()) {
-            return back()->with('fout', 'Dit product komt voor in bestellingen en kan niet worden verwijderd. Zet het op "Verborgen" om het van de website te halen.');
+            return back()->with('fout', 'Dit broodje komt voor in bestellingen en kan niet worden verwijderd. Zet het op "Verborgen" om het van de website te halen.');
         }
 
         Afbeeldingen::verwijderen($product->afbeelding);
@@ -57,7 +57,7 @@ class AdminProductController extends Controller
 
         return redirect()
             ->route('admin.producten.index')
-            ->with('succes', 'Product verwijderd.');
+            ->with('succes', 'Broodje verwijderd.');
     }
 
     private function gevalideerd(Request $request): array

@@ -41,8 +41,9 @@
             <x-icon name="package" :size="20" /> Pakketten
         </a>
 
+        {{-- Op de website heten producten "Broodjes", hier dus ook --}}
         <a href="{{ route('admin.producten.index') }}" class="{{ request()->routeIs('admin.producten*') ? 'actief' : '' }}">
-            <x-icon name="tag" :size="20" /> Producten
+            <x-icon name="tag" :size="20" /> Broodjes
         </a>
 
         <a href="{{ route('admin.reviews.index') }}" class="{{ request()->routeIs('admin.reviews*') ? 'actief' : '' }}">

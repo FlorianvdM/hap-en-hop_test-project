@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 
 @section('title', 'Instellingen | Hap & Hop')
-@section('paginatitel', 'Beheerder')
+@section('paginatitel', 'Instellingen')
 @section('subtitel')
     Je bent ingelogd als beheerder. Hier heb je toegang tot alle functies.
 @endsection

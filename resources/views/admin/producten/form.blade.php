@@ -1,8 +1,8 @@
 @extends('layouts.admin')
 
-@section('title', ($product->exists ? 'Product wijzigen' : 'Product toevoegen') . ' | Hap & Hop')
+@section('title', ($product->exists ? 'Broodje wijzigen' : 'Broodje toevoegen') . ' | Hap & Hop')
 @section('paginatitel')
-    {{ $product->exists ? 'Product wijzigen' : 'Product toevoegen' }}
+    {{ $product->exists ? 'Broodje wijzigen' : 'Broodje toevoegen' }}
 @endsection
 
 @section('content')
@@ -27,14 +27,14 @@
         <input type="text" id="allergenen" name="allergenen" maxlength="255" value="{{ old('allergenen', $product->allergenen) }}"
             placeholder="Bijvoorbeeld: gluten, melk, ei, sesam">
         @error('allergenen') <div class="fout">{{ $message }}</div> @enderror
-        <p class="muted">Staat bij het product op de website. Leeg = er staat niets.</p>
+        <p class="muted">Staat bij het broodje op de website. Leeg = er staat niets.</p>
 
         <label for="prijs">Prijs (&euro;) *</label>
         <input type="number" id="prijs" name="prijs" step="0.01" min="0" value="{{ old('prijs', $product->prijs) }}"
             required>
         @error('prijs')
         <div class="fout">{{ $message }}</div> @enderror
-        <p class="muted">Is het product bestelbaar? Dan is dit de vaste prijs per stuk. Producten die niet bestelbaar zijn,
+        <p class="muted">Is het broodje bestelbaar? Dan is dit de vaste prijs per stuk. Broodjes die niet bestelbaar zijn,
             staan niet op de website.</p>
 
         {{-- Inkoopprijs: alleen voor beheerders, nodig voor de winst op het dashboard --}}
@@ -64,7 +64,7 @@
         <label class="vinkje">
             <input type="hidden" name="bestelbaar" value="0">
             <input type="checkbox" name="bestelbaar" value="1" @checked((bool) old('bestelbaar', $product->bestelbaar))>
-            Bestelbaar (klanten kunnen dit product in de winkelwagen leggen)
+            Bestelbaar (klanten kunnen dit broodje in de winkelwagen leggen)
         </label>
         @error('bestelbaar')
         <div class="fout">{{ $message }}</div> @enderror
