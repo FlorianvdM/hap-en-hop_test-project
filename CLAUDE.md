@@ -56,6 +56,8 @@ Schoolproject van Flo (MBO Utrecht, BE-Backend).
   alleen Nederlandse nummers). Inloggen en registreren blijven alleen met e-mail.
 - Keuken: per donderdag een rooster met een kolom per tijdvak (ook lege). Oude bestellingen zonder tijdvak
   staan in de kolom "Zonder tijdvak". Stijl in `public/css/keuken.css`.
+- Gesloten donderdagen (Instellingen, tabel `gesloten_dagen`): die dag staat niet in het bestelformulier
+  en is ook niet te kiezen via een trucje. Er blijven altijd 8 open donderdagen te kiezen.
 - Inkoopprijs: pakketten en producten hebben een inkoopprijs (alleen voor beheerders). De bestelregel bewaart
   de inkoopprijs van het moment van bestellen. Winst = verkoopprijs min inkoopprijs, zonder bezorgkosten.
 
