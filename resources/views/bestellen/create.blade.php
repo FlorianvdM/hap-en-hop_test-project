@@ -54,14 +54,21 @@
                     @error('gewenste_datum') <div class="fout">{{ $message }}</div> @enderror
                 </div>
 
+                {{-- De dag die nu gekozen is: daarvan laten we de volle tijdvakken meteen grijs zien --}}
+                @php($gekozenDag = old('gewenste_datum', $besteldagen[0]))
+
                 <div class="veld" style="max-width: 280px;">
                     <label for="tijdslot">Tijdvak *</label>
-                    <select id="tijdslot" name="tijdslot" required>
+                    {{-- data-vol: per donderdag de volle tijdvakken, het scriptje onderaan gebruikt dit --}}
+                    <select id="tijdslot" name="tijdslot" required data-vol='@json($volleSloten)'>
                         @foreach ($tijdsloten as $slot)
-                            <option value="{{ $slot }}" @selected(old('tijdslot') === $slot)>{{ $slot }}</option>
+                            @php($vol = in_array($slot, $volleSloten[$gekozenDag] ?? [], true))
+                            <option value="{{ $slot }}" @selected(old('tijdslot') === $slot && ! $vol) @disabled($vol)>
+                                {{ $slot }}{{ $vol ? ' (vol)' : '' }}
+                            </option>
                         @endforeach
                     </select>
-                    <small>Wanneer je de bestelling ophaalt of wanneer we hem bezorgen.</small>
+                    <small>Wanneer je de bestelling ophaalt of wanneer we hem bezorgen. Per kwartier is er plek voor {{ config('hapenhop.max_per_tijdslot') }} bestellingen.</small>
                     @error('tijdslot') <div class="fout">{{ $message }}</div> @enderror
                 </div>
 
@@ -75,11 +82,18 @@
                                 <span>Je haalt hem op in Houten.</span>
                             </div>
                         </label>
+                        {{-- Bezorgen kan alleen bij pakketten. Zit er een los broodje in de winkelwagen, dan staat deze keuze uit. --}}
                         <label class="tegel">
-                            <input type="radio" name="levering" value="bezorgen" @checked(old('levering') === 'bezorgen')>
+                            <input type="radio" name="levering" value="bezorgen"
+                                @checked($bezorgenMogelijk && old('levering') === 'bezorgen') @disabled(! $bezorgenMogelijk)>
                             <div>
                                 <strong>Bezorgen</strong>
-                                <span>Wij bezorgen vanaf Houten voor {{ \App\Support\Bezorging::uitleg() }}.</span>
+                                @if ($bezorgenMogelijk)
+                                    <span>Wij bezorgen vanaf Houten voor {{ \App\Support\Bezorging::uitleg() }}.</span>
+                                @else
+                                    <span>Alleen pakketten kunnen we bezorgen. Wil je losse broodjes toch laten bezorgen?
+                                        Bel {{ config('hapenhop.telefoon') }} of <a href="{{ route('contact') }}">neem contact op</a>.</span>
+                                @endif
                             </div>
                         </label>
                     </div>
@@ -180,4 +194,33 @@
             @endguest
         </aside>
     </div>
+
+    {{-- Kies je een andere donderdag, dan worden de volle tijdvakken van die dag grijs --}}
+    <script>
+        (function () {
+            var dag = document.getElementById('gewenste_datum');
+            var slot = document.getElementById('tijdslot');
+            var vol = JSON.parse(slot.dataset.vol || '{}');
+
+            function werkBij() {
+                var volOpDag = vol[dag.value] || [];
+
+                // Elk tijdvak nalopen: vol = grijs en "(vol)" erachter
+                Array.prototype.forEach.call(slot.options, function (optie) {
+                    var isVol = volOpDag.indexOf(optie.value) !== -1;
+                    optie.disabled = isVol;
+                    optie.textContent = optie.value + (isVol ? ' (vol)' : '');
+                });
+
+                // Stond er een vol tijdvak geselecteerd? Kies dan het eerste vrije tijdvak.
+                if (slot.selectedOptions[0] && slot.selectedOptions[0].disabled) {
+                    var vrij = Array.prototype.find.call(slot.options, function (optie) { return !optie.disabled; });
+                    slot.value = vrij ? vrij.value : '';
+                }
+            }
+
+            dag.addEventListener('change', werkBij);
+            werkBij();
+        })();
+    </script>
 @endsection
