@@ -46,6 +46,14 @@ Schoolproject van Flo (MBO Utrecht, BE-Backend).
 - Onderhoudsmodus (Instellingen): bezoekers krijgen een 404, beheerders en `/login` blijven bereikbaar.
   De schakelaar staat in `storage/app/private/onderhoud.flag` (niet in Git).
 - Tabellen moeten InnoDB zijn (afgedwongen in `config/database.php`).
+- Tijdvakken: per kwartier van 12.00 tot 14.00 uur, maximaal 5 bestellingen per kwartier (`max_per_tijdslot`).
+  Afgeronde (soft deleted) bestellingen tellen mee, definitief verwijderde niet.
+- Alleen pakketten kunnen bezorgd worden. Zit er een los broodje in de winkelwagen, dan alleen ophalen
+  (klant neemt zelf contact op als hij het toch bezorgd wil hebben).
+- Catering wordt altijd bezorgd, zonder afstandsgrens: het cateringformulier vraagt een adres.
+  De bezorgkosten spreken de beheerders zelf met de klant af (niet op de site).
+- Inkoopprijs: pakketten en producten hebben een inkoopprijs (alleen voor beheerders). De bestelregel bewaart
+  de inkoopprijs van het moment van bestellen. Winst = verkoopprijs min inkoopprijs, zonder bezorgkosten.
 
 ## Nog te doen
 - Bezorgkosten: het echte bedrag (nu voorlopig € 2,50 in `config/hapenhop.php`, of `HAPHOP_BEZORGKOSTEN` in `.env`)
