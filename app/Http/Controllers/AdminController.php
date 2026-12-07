@@ -29,6 +29,12 @@ class AdminController extends Controller
             'aantalPakketten' => Pakket::where('actief', true)->count(),
             'aantalGebruikers' => User::count(),
             'omzet' => $grafiek['huidigeMaand'],
+            // Winst telt net als de omzet: afgeronde (soft deleted) bestellingen van deze maand
+            'winst' => Bestelling::onlyTrashed()
+                ->with('regels')
+                ->where('deleted_at', '>=', now()->startOfMonth())
+                ->get()
+                ->sum(fn ($bestelling) => $bestelling->winst),
             'grafiek' => $grafiek,
             'recenteBestellingen' => Bestelling::with('regels')->latest()->take(5)->get(),
         ]);

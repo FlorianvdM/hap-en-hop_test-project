@@ -40,6 +40,8 @@
         <x-stat-kaart icon="package" label="Actieve pakketten" :waarde="$aantalPakketten" />
         <x-stat-kaart icon="user" label="Gebruikers" :waarde="$aantalGebruikers" />
         <x-stat-kaart icon="euro" label="Omzet (deze maand)" :waarde="'€ ' . number_format($omzet, 2, ',', '.')" />
+        {{-- Winst = verkoopprijs min inkoopprijs (zonder bezorgkosten) --}}
+        <x-stat-kaart icon="bar-chart-2" label="Winst (deze maand)" :waarde="'€ ' . number_format($winst, 2, ',', '.')" />
     </div>
 
     <div>
