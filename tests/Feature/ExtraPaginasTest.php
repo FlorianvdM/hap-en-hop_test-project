@@ -22,6 +22,10 @@ class ExtraPaginasTest extends TestCase
             'personen' => 25,
             'gelegenheid' => 'werk',
             'wensen' => 'Graag halal',
+            // Catering is altijd bezorgen, dus een adres is verplicht
+            'straat' => 'Kerkstraat 1',
+            'postcode' => '3511 AB',
+            'plaats' => 'Utrecht',
         ];
     }
 
