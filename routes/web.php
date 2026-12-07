@@ -24,7 +24,10 @@ Route::get('/privacy', [PageController::class, 'privacy'])->name('privacy');
 Route::get('/sitemap.xml', [PageController::class, 'sitemap'])->name('sitemap');
 Route::get('/veelgestelde-vragen', [PageController::class, 'vragen'])->name('vragen');
 Route::get('/voorwaarden', [PageController::class, 'voorwaarden'])->name('voorwaarden');
-Route::get('/producten', [PageController::class, 'producten'])->name('producten');
+// De pagina met broodjes. De naam van de route blijft 'producten', zodat alle links blijven werken.
+Route::get('/broodjes', [PageController::class, 'producten'])->name('producten');
+// Het oude adres stuurt door naar het nieuwe (301 = blijvend verhuisd, ook voor Google)
+Route::permanentRedirect('/producten', '/broodjes');
 Route::get('/catering', [PageController::class, 'catering'])->name('catering');
 Route::post('/catering', [ContactController::class, 'catering'])
     ->middleware('throttle:5,1')

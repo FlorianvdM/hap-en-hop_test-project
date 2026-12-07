@@ -88,7 +88,9 @@
                 </div>
 
                 <a class="knop knop-vol" href="{{ route('bestellen.create') }}">Bestellen</a>
-                <p class="notitie">Laat je bezorgen, dan komen er bezorgkosten bij: {{ \App\Support\Bezorging::uitleg() }}.
+                {{-- Alleen pakketten kunnen bezorgd worden, losse broodjes haal je op --}}
+                <p class="notitie">Alleen pakketten kunnen we bezorgen. Daarvoor komen er bezorgkosten bij: {{ \App\Support\Bezorging::uitleg() }}.
+                    Losse broodjes haal je zelf op.
                     Je betaalt bij ophalen of bezorgen: pin, contant of op factuur. Alle prijzen zijn inclusief btw.</p>
             </aside>
         </div>

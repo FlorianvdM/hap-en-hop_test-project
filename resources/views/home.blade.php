@@ -12,7 +12,7 @@
                 <p class="motto">Jouw smaakvolle tussenstop</p>
                 <h1>Verse broodjes en heerlijke catering in Houten</h1>
                 <p class="lead">
-                    Elke donderdag verse broodjes: bestel voor 10.30 uur en haal ze vanaf 12.00 uur op, of laat ze bezorgen.
+                    Elke donderdag verse broodjes: bestel voor 10.30 uur en haal ze op tussen 12.00 en 14.00 uur. Pakketten bezorgen we ook.
                     Catering voor een feest of op het werk kan ook op andere dagen.
                 </p>
 
@@ -22,7 +22,7 @@
                 </div>
 
                 <ul class="feiten">
-                    <li><x-icon name="truck" /> Bezorgen of afhalen</li>
+                    <li><x-icon name="truck" /> Afhalen, pakketten ook bezorgen</li>
                     <li><x-icon name="credit-card" /> Pin, contant of op factuur</li>
                     <li><x-icon name="clock" /> Donderdag: bestellen voor 10.30</li>
                 </ul>
@@ -42,7 +42,7 @@
             <div class="sectie-kop">
                 <div>
                     <h2>Zo bestel je</h2>
-                    <p>In drie stappen staat je lunch of ontbijt klaar.</p>
+                    <p>In drie stappen staat je lunch klaar.</p>
                 </div>
             </div>
 
@@ -55,12 +55,12 @@
                 <div class="stap">
                     <div class="stap-nr">2</div>
                     <h3>Vul je gegevens in</h3>
-                    <p>Kies een datum en of je zelf ophaalt of wij bezorgen. Geef je dieetwensen door.</p>
+                    <p>Kies een donderdag en een tijdvak, en of je zelf ophaalt of een pakket laat bezorgen. Geef je dieetwensen door.</p>
                 </div>
                 <div class="stap">
                     <div class="stap-nr">3</div>
                     <h3>Wij maken het vers klaar</h3>
-                    <p>Je krijgt meteen een bevestiging per e-mail. Op de dag zelf staat alles klaar of bezorgen wij het.</p>
+                    <p>Je krijgt meteen een bevestiging per e-mail. Op de dag zelf staat alles op tijd klaar, of bezorgen we je pakket.</p>
                 </div>
             </div>
         </div>
