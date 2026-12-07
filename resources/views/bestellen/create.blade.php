@@ -53,6 +53,11 @@
                         @endforeach
                     </select>
                     <small>Broodjes en pakketten zijn er alleen op donderdag. Losse broodjes bestel je tot 10.30 uur op de dag zelf, een pakket minstens een dag van tevoren.</small>
+                    {{-- Staan er donderdagen dicht? Dan zeggen we dat erbij, anders zoekt de klant ernaar --}}
+                    @if ($geslotenDagen->isNotEmpty())
+                        <small><strong>Let op:</strong> we zijn dicht op
+                            {{ $geslotenDagen->map(fn ($dag) => $dag->datum->locale('nl')->translatedFormat('j F'))->implode(', ') }}.</small>
+                    @endif
                     @error('gewenste_datum') <div class="fout">{{ $message }}</div> @enderror
                 </div>
 

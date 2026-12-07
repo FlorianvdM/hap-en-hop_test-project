@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Mail\BestellingBevestiging;
 use App\Mail\NieuweBestelling;
 use App\Models\Bestelling;
+use App\Models\GeslotenDag;
 use App\Models\Pakket;
 use App\Models\Product;
 use App\Rules\Telefoonnummer;
@@ -50,6 +51,8 @@ class BestellingController extends Controller
             'volleSloten' => self::volleSloten($besteldagen),
             // Bezorgen kan alleen als er alleen pakketten in de winkelwagen zitten
             'bezorgenMogelijk' => self::alleenPakketten($regels),
+            // Om klanten te laten weten waarom een donderdag ontbreekt
+            'geslotenDagen' => GeslotenDag::whereDate('datum', '>=', today())->orderBy('datum')->get(),
         ]);
     }
 
@@ -157,7 +160,8 @@ class BestellingController extends Controller
      * Broodjes en pakketten zijn er alleen op donderdag. Losse broodjes kun je bestellen tot 10.30 uur op de dag zelf.
      * Geeft de donderdagen die je kunt kiezen (Y-m-d).
      * Een pakket moet minstens een dag van tevoren besteld worden, dus dan valt vandaag af.
-     * shortcut: alleen de komende 8 donderdagen, verder vooruit kan via het contactformulier.
+     * shortcut: alleen de komende 8 open donderdagen, verder vooruit kan via het contactformulier.
+     * Gesloten donderdagen (bij Instellingen) tellen niet mee.
      */
     public static function besteldagen($regels): array
     {
@@ -168,9 +172,17 @@ class BestellingController extends Controller
 
         $dag = $vandaagKan ? $nu->copy()->startOfDay() : $nu->copy()->next('Thursday');
 
+        // Donderdagen die de beheerders dicht hebben gezet (Instellingen), slaan we over
+        $gesloten = GeslotenDag::komendeDatums();
+
         $dagen = [];
-        for ($i = 0; $i < 8; $i++) {
-            $dagen[] = $dag->copy()->addWeeks($i)->format('Y-m-d');
+        // Maximaal een jaar vooruit kijken, zodat dit nooit oneindig doorloopt
+        for ($i = 0; $i < 52 && count($dagen) < 8; $i++) {
+            $datum = $dag->copy()->addWeeks($i)->format('Y-m-d');
+
+            if (! in_array($datum, $gesloten, true)) {
+                $dagen[] = $datum;
+            }
         }
 
         return $dagen;
