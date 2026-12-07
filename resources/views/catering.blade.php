@@ -10,12 +10,13 @@
 @endsection
 
 @section('content')
-    {{-- Bewust zonder prijzen: die spreken we per aanvraag af --}}
+    {{-- Bewust zonder prijzen: de prijs en de bezorgkosten spreken we per aanvraag af --}}
     {{-- Formulier links, de vier blokjes rechts; op de telefoon onder elkaar --}}
     <div class="contact-raster">
         <section id="aanvraag">
             <h2>Catering aanvragen</h2>
-            <p class="muted">Vul in wat je zoekt. We nemen contact met je op met een voorstel en de prijs.</p>
+            <p class="muted">Vul in wat je zoekt. We nemen contact met je op met een voorstel en de prijs.
+                Catering bezorgen we altijd. De bezorgkosten spreken we samen met je af.</p>
 
             <form class="blok" method="POST" action="{{ route('catering.store') }}">
                 @csrf
@@ -63,10 +64,30 @@
                     </div>
                 </div>
 
+                {{-- Catering is altijd bezorgen, dus het adres is verplicht --}}
+                <div class="duo" style="margin-top: 20px;">
+                    <div class="veld">
+                        <label for="straat">Bezorgadres: straat en huisnummer *</label>
+                        <input type="text" id="straat" name="straat" value="{{ old('straat') }}" required maxlength="150" autocomplete="street-address">
+                        @error('straat') <div class="fout">{{ $message }}</div> @enderror
+                    </div>
+                    <div class="veld">
+                        <label for="postcode">Postcode *</label>
+                        <input type="text" id="postcode" name="postcode" value="{{ old('postcode') }}" required maxlength="10" autocomplete="postal-code">
+                        @error('postcode') <div class="fout">{{ $message }}</div> @enderror
+                    </div>
+                </div>
+
+                <div class="veld">
+                    <label for="plaats">Plaats *</label>
+                    <input type="text" id="plaats" name="plaats" value="{{ old('plaats') }}" required maxlength="100" autocomplete="address-level2">
+                    @error('plaats') <div class="fout">{{ $message }}</div> @enderror
+                </div>
+
                 <div class="veld">
                     <label for="wensen">Wensen (optioneel)</label>
                     <textarea id="wensen" name="wensen" rows="3" maxlength="1500"
-                        placeholder="Bijvoorbeeld: broodjes en soep, twee personen vegetarisch, bezorgen in Houten">{{ old('wensen') }}</textarea>
+                        placeholder="Bijvoorbeeld: broodjes en soep, twee personen vegetarisch">{{ old('wensen') }}</textarea>
                     @error('wensen') <div class="fout">{{ $message }}</div> @enderror
                 </div>
 
@@ -91,8 +112,8 @@
                 Alles wordt met veel aandacht bereid. Ook met dieetwensen, zoals vegetarisch of halal, houden we rekening.
             </x-info-blok>
 
-            <x-info-blok icon="truck" titel="Ophalen of bezorgen">
-                Ophalen kan op {{ config('hapenhop.adres') }}. Wij bezorgen ook in Houten en omgeving.
+            <x-info-blok icon="truck" titel="Wij bezorgen">
+                Catering bezorgen we altijd, ook verder weg. De bezorgkosten spreken we samen met je af.
             </x-info-blok>
         </aside>
     </div>

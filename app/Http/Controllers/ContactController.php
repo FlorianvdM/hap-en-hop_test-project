@@ -37,7 +37,11 @@ class ContactController extends Controller
         return $this->bedankt('contact');
     }
 
-    /** Cateringaanvraag: komt als bericht binnen bij de beheerders, met alle gegevens bij elkaar. */
+    /**
+     * Cateringaanvraag: komt als bericht binnen bij de beheerders, met alle gegevens bij elkaar.
+     * Catering wordt altijd bezorgd, dus het adres is verplicht. Er is geen afstandsgrens;
+     * de bezorgkosten bespreken de beheerders zelf met de klant.
+     */
     public function catering(Request $request)
     {
         if ($this->isSpam($request)) {
@@ -51,14 +55,19 @@ class ContactController extends Controller
             'datum' => ['required', 'date', 'after:today'],
             'personen' => ['required', 'integer', 'min:1', 'max:1000'],
             'gelegenheid' => ['required', Rule::in(array_keys(self::GELEGENHEDEN))],
+            'straat' => ['required', 'string', 'max:150'],
+            'postcode' => ['required', 'string', 'max:10'],
+            'plaats' => ['required', 'string', 'max:100'],
             'wensen' => ['nullable', 'string', 'max:1500'],
         ]);
 
+        // Alle gegevens onder elkaar in één bericht voor de beheerders
         $regels = [
             'Cateringaanvraag',
             'Datum: ' . date('d-m-Y', strtotime($data['datum'])),
             'Aantal personen: ' . $data['personen'],
             'Gelegenheid: ' . self::GELEGENHEDEN[$data['gelegenheid']],
+            'Bezorgadres: ' . $data['straat'] . ', ' . $data['postcode'] . ' ' . $data['plaats'],
         ];
 
         if (! empty($data['telefoon'])) {
